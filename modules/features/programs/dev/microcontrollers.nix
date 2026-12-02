@@ -5,6 +5,7 @@
       arduino-cli
       stlink
       dfu-util
+      arduino-language-server
     ];
   };
   flake.nixosModules.microcontrollers = { pkgs, ... }: {
