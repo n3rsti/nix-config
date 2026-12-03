@@ -70,7 +70,6 @@
 
         # Maker
         caligula # Flashing ISOs
-        orca-slicer
 
         # Media
         blanket # Sounds

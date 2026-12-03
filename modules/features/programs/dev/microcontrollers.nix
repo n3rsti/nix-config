@@ -2,8 +2,10 @@
   flake.homeModules.microcontrollers = { pkgs, ... }: {
     home.packages = with pkgs; [
       arduino-ide
+      arduino-cli
       stlink
       dfu-util
+      arduino-language-server
     ];
   };
   flake.nixosModules.microcontrollers = { pkgs, ... }: {
