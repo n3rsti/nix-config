@@ -14,6 +14,9 @@
 
         setw -g pane-base-index 1
         set-option -g focus-events on
+        set-window-option -g mode-keys vi
+        bind-key -T copy-mode-vi v send-keys -X begin-selection
+        bind-key -T copy-mode-vi y send-keys -X copy-selection-and-cancel
 
         bind-key -n C-f run-shell "tmux neww ~/.config/dotfiles/scripts/tmux-sessionizer.sh"
 
