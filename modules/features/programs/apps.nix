@@ -22,18 +22,25 @@
         gnome-contacts
         gnome-music
         unstable.bitwarden-desktop
-        errands # Task manager
+        unstable.errands # Task manager
         gnome-calendar
         gnome-clocks
         gnome-weather # Weather app
         gnome-maps
         gnome-calculator
-        unstable.brave-origin
+        unstable.organicmaps
 
         # Communication
         slack
         unstable.protonmail-desktop
-        unstable.signal-desktop
+        (symlinkJoin {
+          name = "signal-desktop-keyring";
+          paths = [ unstable.signal-desktop ];
+          nativeBuildInputs = [ makeWrapper ];
+          postBuild = ''
+            wrapProgram "$out/bin/signal-desktop" --add-flags "--password-store=gnome-libsecret"
+          '';
+        })
 
         # Documents
         gimp
@@ -63,7 +70,6 @@
 
         # Maker
         caligula # Flashing ISOs
-        orca-slicer
 
         # Media
         blanket # Sounds

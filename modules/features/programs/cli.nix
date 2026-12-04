@@ -38,6 +38,7 @@
         file
         openssl
         firejail
+        smartmontools # smartctl etc.
       ];
 
       programs = {

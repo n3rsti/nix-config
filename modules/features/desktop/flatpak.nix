@@ -11,6 +11,7 @@
         "org.vinegarhq.Sober"
         "com.bambulab.BambuStudio"
         "org.freecad.FreeCAD"
+        "com.orcaslicer.OrcaSlicer"
       ];
     };
   };
