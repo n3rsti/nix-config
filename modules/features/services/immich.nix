@@ -3,6 +3,7 @@
 
     services.immich = {
       enable = true;
+      openFirewall = true;
       package = pkgs.unstable.immich;
       mediaLocation = "/srv/storage/immich";
 
