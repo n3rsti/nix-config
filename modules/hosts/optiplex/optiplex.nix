@@ -125,6 +125,15 @@
                 extraConfig = "client_max_body_size 10G;";
               };
             };
+
+            virtualHosts."immich.kwitucki.com" = {
+              enableACME = true;
+              forceSSL = true;
+
+              locations."/" = {
+                proxyPass = "http://192.168.0.8:2283";
+              };
+            };
           };
 
           environment.systemPackages = [ pkgs.git ];
