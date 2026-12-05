@@ -132,6 +132,12 @@
 
               locations."/" = {
                 proxyPass = "http://192.168.0.8:2283";
+                proxyWebsockets = true;
+
+                extraConfig = ''
+                  client_max_body_size 10G;
+                  proxy_request_buffering off;
+                '';
               };
             };
           };
