@@ -5,6 +5,9 @@
       lib,
       ...
     }:
+    let
+      qbittorrentWebuiPort = 18082;
+    in
     {
       services = {
         jellyfin = {
@@ -35,7 +38,7 @@
         qbittorrent = {
           enable = true;
           group = "media";
-          webuiPort = 8082;
+          webuiPort = qbittorrentWebuiPort;
           serverConfig = {
             BitTorrent.Session.QueueingSystemEnabled = false;
             Preferences = {
@@ -61,7 +64,7 @@
           bazarr.target = "http://127.0.0.1:6767";
           jellyfin.target = "http://127.0.0.1:8096";
           jellyseerr.target = "http://127.0.0.1:5055";
-          qbittorrent.target = "http://127.0.0.1:8082";
+          qbittorrent.target = "http://127.0.0.1:${toString qbittorrentWebuiPort}";
           radarr.target = "http://127.0.0.1:7878";
           sonarr.target = "http://127.0.0.1:8989";
         };
