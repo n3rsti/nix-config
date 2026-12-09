@@ -13,5 +13,11 @@
       openocd
       stlink
     ];
+
+    programs.pulseview = {
+      enable = true;
+      package = pkgs.unstable.pulseview;
+    };
+    environment.systemPackages = [ pkgs.sigrok-cli ];
   };
 }
