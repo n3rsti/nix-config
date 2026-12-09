@@ -74,6 +74,8 @@
             firewall.allowedTCPPorts = [
               22
               25565
+              80
+              443
             ];
           };
 
@@ -104,6 +106,41 @@
             "nix-command"
             "flakes"
           ];
+
+          security.acme = {
+            acceptTerms = true;
+            defaults.email = "n3rsti@protonmail.com";
+          };
+
+          services.nginx = {
+            enable = true;
+            recommendedProxySettings = true;
+
+            virtualHosts."nextcloud.kwitucki.com" = {
+              enableACME = true;
+              forceSSL = true;
+
+              locations."/" = {
+                proxyPass = "http://192.168.0.8:80";
+                extraConfig = "client_max_body_size 10G;";
+              };
+            };
+
+            virtualHosts."immich.kwitucki.com" = {
+              enableACME = true;
+              forceSSL = true;
+
+              locations."/" = {
+                proxyPass = "http://192.168.0.8:2283";
+                proxyWebsockets = true;
+
+                extraConfig = ''
+                  client_max_body_size 10G;
+                  proxy_request_buffering off;
+                '';
+              };
+            };
+          };
 
           environment.systemPackages = [ pkgs.git ];
           system.stateVersion = "26.05";

@@ -44,6 +44,10 @@
           environment.systemPackages = with pkgs; [
             moonlight-qt
           ];
+          services.tlp.settings = {
+            SATA_LINKPWR_ON_AC = "max_performance";
+            SATA_LINKPWR_ON_BAT = "max_performance";
+          };
 
           system.stateVersion = "24.11";
         }

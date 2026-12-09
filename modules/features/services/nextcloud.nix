@@ -22,6 +22,8 @@
           "server.tail3ce7af.ts.net"
           "nextcloud.tail3ce7af.ts.net"
           "100.72.98.44"
+          "nextcloud.kwitucki.com"
+          "192.168.0.9"
         ];
         extraApps = {
           inherit (config.services.nextcloud.package.packages.apps) contacts calendar tasks;
@@ -35,6 +37,7 @@
       systemd.services.phpfpm-nextcloud.unitConfig.RequiresMountsFor = [ "/srv/storage/nextcloud" ];
 
       services.tailscaleServe.apps.nextcloud.target = "http://127.0.0.1:80";
+      networking.firewall.allowedTCPPorts = [ 80 ];
 
       services.postgresqlBackup = {
         databases = [ "nextcloud" ];
