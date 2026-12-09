@@ -12,12 +12,9 @@
     services.udev.packages = with pkgs; [
       openocd
       stlink
+      libsigrok
     ];
 
-    programs.pulseview = {
-      enable = true;
-      package = pkgs.unstable.pulseview;
-    };
     environment.systemPackages = [ pkgs.sigrok-cli ];
   };
 }
