@@ -130,6 +130,9 @@ local telescope_maps = {
 for _, mapping in ipairs(telescope_maps) do
 	vim.keymap.set("n", mapping[1], mapping[2], { desc = mapping[3] })
 end
+vim.keymap.set("n", "gy", function()
+	telescope_builtin.lsp_type_definitions()
+end, { desc = "Go to type definition" })
 
 require("gitsigns").setup({
 	signs = {
