@@ -6,6 +6,7 @@
       stlink
       dfu-util
       arduino-language-server
+      unstable.kicad
     ];
   };
   flake.nixosModules.microcontrollers = { pkgs, ... }: {
