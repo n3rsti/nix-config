@@ -66,7 +66,7 @@ local servers = {
 	"jsonls",
 	"kotlin_language_server",
 	"lua_ls",
-	"nil_ls",
+	"nixd",
 	"qmlls",
 	"r_language_server",
 	"roslyn_ls",
