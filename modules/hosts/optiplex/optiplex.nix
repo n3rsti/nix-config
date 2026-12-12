@@ -140,6 +140,16 @@
                 '';
               };
             };
+
+            virtualHosts."jellyfin.kwitucki.com" = {
+              enableACME = true;
+              forceSSL = true;
+
+              locations."/" = {
+                proxyPass = "http://192.168.0.8:8096";
+                proxyWebsockets = true;
+              };
+            };
           };
 
           environment.systemPackages = [ pkgs.git ];
