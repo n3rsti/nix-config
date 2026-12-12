@@ -150,6 +150,16 @@
                 proxyWebsockets = true;
               };
             };
+
+            virtualHosts."jellyseerr.kwitucki.com" = {
+              enableACME = true;
+              forceSSL = true;
+
+              locations."/" = {
+                proxyPass = "http://192.168.0.8:5055";
+                proxyWebsockets = true;
+              };
+            };
           };
 
           environment.systemPackages = [ pkgs.git ];

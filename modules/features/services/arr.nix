@@ -9,6 +9,8 @@
       qbittorrentWebuiPort = 18082;
     in
     {
+      networking.firewall.allowedTCPPorts = [ 8096 ];
+
       services = {
         jellyfin = {
           enable = true;
@@ -33,6 +35,7 @@
 
         seerr = {
           enable = true;
+          openFirewall = true;
         };
 
         qbittorrent = {

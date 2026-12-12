@@ -130,7 +130,6 @@
           networking = {
             networkmanager.enable = true;
             hostName = "server";
-            firewall.allowedTCPPorts = [ 8096 ];
           };
 
           services.xserver.xkb = {
