@@ -14,7 +14,6 @@
         package = pkgs.nextcloud33;
         hostName = "nextcloud.tail3ce7af.ts.net";
         database.createLocally = true;
-        config.adminpassFile = "/run/secrets/nextcloud-admin-pass";
         config.dbtype = "pgsql";
         settings.datadirectory = "/srv/storage/nextcloud";
         settings.trusted_domains = [
