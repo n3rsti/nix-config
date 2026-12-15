@@ -3,6 +3,7 @@
     { lib, ... }:
     {
       nix = {
+        buildLogRetention = "30d";
         settings = {
           trusted-users = [
             "n3rsti"
@@ -18,7 +19,6 @@
           cores = lib.mkDefault 4;
           auto-optimise-store = true;
           download-buffer-size = 1024 * 1024 * 1024; # 1 GiB
-          build-retention = "30d";
         };
 
         gc = {
