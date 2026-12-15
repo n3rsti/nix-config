@@ -4,6 +4,7 @@
     {
       nix = {
         buildLogRetention = "30d";
+        optimise.automatic = true;
         settings = {
           trusted-users = [
             "n3rsti"
@@ -17,14 +18,7 @@
 
           max-jobs = lib.mkDefault 4;
           cores = lib.mkDefault 4;
-          auto-optimise-store = true;
           download-buffer-size = 1024 * 1024 * 1024; # 1 GiB
-        };
-
-        gc = {
-          automatic = true;
-          dates = "daily";
-          options = "--delete-older-than 7d";
         };
       };
 

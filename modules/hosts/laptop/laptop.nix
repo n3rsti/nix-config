@@ -19,39 +19,34 @@
       inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t490
       ./_hardware-configuration.nix
 
-      (
-        { pkgs, ... }:
-        {
-          boot.kernelParams = [ "psmouse.synaptics_intertouch=1" ];
+      (_: {
+        boot.kernelParams = [ "psmouse.synaptics_intertouch=1" ];
 
-          home-manager.users.n3rsti =
-            { config, ... }:
-            {
-              imports = [
-                self.homeModules.n3rsti
-                self.homeModules.sops
-                self.homeModules.microcontrollers
-              ];
+        home-manager.users.n3rsti =
+          { config, ... }:
+          {
+            imports = [
+              self.homeModules.n3rsti
+              self.homeModules.sops
+              self.homeModules.microcontrollers
+            ];
 
-              sops.secrets.id_laptop = {
-                path = "${config.home.homeDirectory}/.ssh/id_ed25519";
-                mode = "0600";
-              };
+            sops.secrets.id_laptop = {
+              path = "${config.home.homeDirectory}/.ssh/id_ed25519";
+              mode = "0600";
             };
-
-          networking.hostName = "laptop";
-
-          environment.systemPackages = with pkgs; [
-            moonlight-qt
-          ];
-          services.tlp.settings = {
-            SATA_LINKPWR_ON_AC = "max_performance";
-            SATA_LINKPWR_ON_BAT = "max_performance";
           };
 
-          system.stateVersion = "24.11";
-        }
-      )
+        networking.hostName = "laptop";
+
+        programs.moonlight-qt.enable = true;
+        services.tlp.settings = {
+          SATA_LINKPWR_ON_AC = "max_performance";
+          SATA_LINKPWR_ON_BAT = "max_performance";
+        };
+
+        system.stateVersion = "24.11";
+      })
     ];
   };
 }

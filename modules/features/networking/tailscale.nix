@@ -11,6 +11,7 @@
       ];
       services = {
         tailscale = {
+          openFirewall = true;
           enable = true;
         };
       };
@@ -20,8 +21,6 @@
         enable = true;
         # Always allow traffic from your Tailscale network
         trustedInterfaces = [ config.services.tailscale.interfaceName ];
-        # Allow the Tailscale UDP port through the firewall
-        allowedUDPPorts = [ config.services.tailscale.port ];
       };
 
       # 2. Force tailscaled to use nftables (Critical for clean nftables-only systems)

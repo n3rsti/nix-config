@@ -8,11 +8,8 @@ _: {
       programs.hyprland = {
         enable = true;
         withUWSM = true;
-        xwayland.enable = true;
         package = pkgs.unstable.hyprland;
       };
-
-      security.polkit.enable = true;
     };
 
   flake.homeModules.hyprland =

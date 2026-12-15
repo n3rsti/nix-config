@@ -16,6 +16,7 @@
       self.nixosModules.prowlarr
       self.nixosModules.server-profile
       self.nixosModules.comin
+      self.nixosModules.ssh-agent
       (
         { pkgs, ... }:
         {
@@ -77,13 +78,6 @@
               80
               443
             ];
-          };
-
-          programs.ssh = {
-            startAgent = true;
-            extraConfig = ''
-              AddKeysToAgent yes
-            '';
           };
 
           sops = {

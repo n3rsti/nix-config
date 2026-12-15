@@ -20,16 +20,20 @@
       self.nixosModules.pgsql-backup
       self.nixosModules.vaultwarden
       self.nixosModules.searx
+      self.nixosModules.ssh-agent
       ./_hardware-configuration.nix
 
       (
         { pkgs, ... }:
         {
-          boot.kernel = {
-            sysctl."net.ipv4.ip_forward" = 1;
-            sysctl."net.ipv6.conf.all.forwarding" = 1;
-          };
 
+          services.tailscale = {
+            useRoutingFeatures = "client";
+            extraSetFlags = [
+              "--exit-node=auto:any"
+              "--exit-node-allow-lan-access"
+            ];
+          };
           home-manager.users.n3rsti = {
             imports = [
               self.homeModules.n3rsti-server
@@ -37,13 +41,6 @@
               self.homeModules.javascript
             ];
 
-          };
-
-          programs.ssh = {
-            startAgent = true;
-            extraConfig = ''
-              AddKeysToAgent yes
-            '';
           };
 
           users = {
