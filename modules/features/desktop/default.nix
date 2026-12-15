@@ -11,6 +11,10 @@
       self.nixosModules.gdm
       self.nixosModules.fonts
     ];
+
+    home-manager.sharedModules = [
+      self.homeModules.desktop
+    ];
   };
 
   flake.homeModules.desktop = { pkgs, ... }: {

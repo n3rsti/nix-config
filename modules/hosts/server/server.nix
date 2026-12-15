@@ -132,11 +132,6 @@
             hostName = "server";
           };
 
-          services.xserver.xkb = {
-            layout = "us";
-            variant = "";
-          };
-
           sops = {
             defaultSopsFile = ../../../secrets/secrets.yaml;
             age.keyFile = "/var/lib/sops-nix/key.txt";

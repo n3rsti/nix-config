@@ -1,4 +1,4 @@
-{
+{ self, ... }: {
   flake.nixosModules.gaming = _: {
     programs = {
       steam = {
@@ -29,6 +29,10 @@
         mode = "2775";
       };
     };
+
+    home-manager.sharedModules = [
+      self.homeModules.gaming
+    ];
   };
 
   flake.homeModules.gaming =

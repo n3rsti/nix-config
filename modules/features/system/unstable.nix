@@ -7,14 +7,8 @@
           system = final.stdenv.hostPlatform.system;
           config = {
             allowUnfree = true;
-            permittedInsecurePackages = [
-              "electron-39.8.10"
-            ];
+            permittedInsecurePackages = [ ];
           };
-        };
-        master = import inputs.nixpkgs_master {
-          system = final.stdenv.hostPlatform.system;
-          inherit (final) config;
         };
       })
     ];

@@ -1,8 +1,12 @@
-{
+{ self, ... }: {
   flake.nixosModules.kdeconnect = _: {
     programs.kdeconnect = {
       enable = true;
     };
+
+    home-manager.sharedModules = [
+      self.homeModules.kdeconnect
+    ];
   };
 
   flake.homeModules.kdeconnect = _: {

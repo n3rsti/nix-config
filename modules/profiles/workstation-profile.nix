@@ -16,7 +16,6 @@
       self.nixosModules.docker
       self.nixosModules.librepods
       self.nixosModules.hyprland
-      self.nixosModules.noctalia
       self.nixosModules.binary-cache
       self.nixosModules.appimage
       self.nixosModules.comin-desktop
@@ -30,13 +29,8 @@
   flake.homeModules.workstation-profile = { pkgs, ... }: {
     imports = [
       self.homeModules.base
-      self.homeModules.desktop
-      self.homeModules.networking
-      self.homeModules.kdeconnect
       self.homeModules.dev
-      self.homeModules.gaming
       self.homeModules.apps
-      self.homeModules.tailscale-client
       self.homeModules.hyprland
       self.homeModules.noctalia
       self.homeModules.walker

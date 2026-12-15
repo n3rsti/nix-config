@@ -513,22 +513,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_master": {
-      "locked": {
-        "lastModified": 1797162115,
-        "narHash": "sha256-Ni/t3tYrjjpPFSwzKiaT+hHW0WcEn/Kz5noe5UwpvO8=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "8310c7bf3c19f56c40dad0dcc5a351ef02879d54",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "master",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs_unstable": {
       "locked": {
         "lastModified": 1795911899,
@@ -541,26 +525,6 @@
       "original": {
         "type": "tarball",
         "url": "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1"
-      }
-    },
-    "noctalia": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797162769,
-        "narHash": "sha256-2UOqS6Xi90HULM0mqO7uiEiST3OmWxmmZjBnyv1IyJI=",
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
-        "rev": "79e2356cac5314af383484d2b2d8ef5801e7e366",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
-        "type": "github"
       }
     },
     "nur": {
@@ -643,9 +607,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_4",
-        "nixpkgs_master": "nixpkgs_master",
         "nixpkgs_unstable": "nixpkgs_unstable",
-        "noctalia": "noctalia",
         "nur": "nur",
         "pixie-sddm": "pixie-sddm",
         "sops-nix": "sops-nix",

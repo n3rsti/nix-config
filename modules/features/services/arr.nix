@@ -81,9 +81,8 @@
 
     };
 
-  flake.nixosModules.flaresolverr = { pkgs, ... }: {
+  flake.nixosModules.flaresolverr = {
     services.flaresolverr = {
-      package = pkgs.flaresolverr;
       enable = true;
     };
   };

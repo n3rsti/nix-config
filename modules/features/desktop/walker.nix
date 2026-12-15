@@ -60,6 +60,18 @@
         };
       };
 
+      systemd.user.services =
+        let
+          condition = lib.mkForce [
+            "WAYLAND_DISPLAY"
+            "XDG_CURRENT_DESKTOP=Hyprland"
+          ];
+        in
+        {
+          walker.Unit.ConditionEnvironment = condition;
+          elephant.Unit.ConditionEnvironment = condition;
+        };
+
       home.activation.elephant-restart = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         ${pkgs.systemd}/bin/systemctl --user restart elephant
       '';

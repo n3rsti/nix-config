@@ -15,7 +15,6 @@
         };
       };
 
-      networking.firewall.checkReversePath = "loose";
       networking.nftables.enable = true;
       networking.firewall = {
         enable = true;
@@ -30,11 +29,6 @@
       systemd.services.tailscaled.serviceConfig.Environment = [
         "TS_DEBUG_FIREWALL_MODE=nftables"
       ];
-
-      # 3. Optimization: Prevent systemd from waiting for network online
-      # (Optional but recommended for faster boot with VPNs)
-      systemd.network.wait-online.enable = false;
-      boot.initrd.systemd.network.wait-online.enable = false;
     };
 
   flake.homeModules.tailscale-client = {
@@ -59,6 +53,10 @@
         };
         resolved.enable = true; # fix tailscale dns after suspend
       };
+
+      home-manager.sharedModules = [
+        self.homeModules.tailscale-client
+      ];
     };
 
   flake.nixosModules.tailscale-serve =

@@ -2,8 +2,6 @@
 {
   flake.homeModules.maja = {
     imports = [
-      self.homeModules.desktop
-      self.homeModules.gaming
       self.homeModules.apps
     ];
 

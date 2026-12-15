@@ -1,16 +1,4 @@
-{ inputs, ... }:
 {
-  flake.nixosModules.noctalia = {
-    nix = {
-      settings = {
-        extra-substituters = [ "https://noctalia.cachix.org" ];
-        extra-trusted-public-keys = [
-          "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-        ];
-      };
-    };
-  };
-
   flake.homeModules.noctalia =
     {
       pkgs,
@@ -18,16 +6,10 @@
       dotfilesPath,
       ...
     }:
-
     let
-      link = config.lib.file.mkOutOfStoreSymlink;
+      link = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesPath}/noctalia/${path}";
     in
     {
-
-      imports = [
-        inputs.noctalia.homeModules.default
-      ];
-
       home.packages = with pkgs; [
         ddcutil # Monitor brightness
         tesseract # OCR Engine
@@ -43,14 +25,12 @@
 
       systemd.user.services.noctalia.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
 
-      home.file.".config/noctalia/settings.toml".source = link "${dotfilesPath}/noctalia/settings.toml";
-
       xdg.configFile = {
+        "noctalia/settings.toml".source = link "settings.toml";
         "noctalia/palettes" = {
-          source = link "${dotfilesPath}/noctalia/palettes";
+          source = link "palettes";
           recursive = true;
         };
       };
-
     };
 }

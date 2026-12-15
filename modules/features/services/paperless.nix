@@ -8,9 +8,9 @@
       services.paperless = {
         enable = true;
         mediaDir = "/srv/storage/paperless";
+        configureTika = true;
         settings = {
           PAPERLESS_URL = "https://paperless.tail3ce7af.ts.net";
-          configureTika = true;
         };
       };
 
