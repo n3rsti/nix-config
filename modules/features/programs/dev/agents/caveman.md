@@ -3,6 +3,10 @@ description: Caveman coder with restricted shell permissions
 mode: primary
 
 permission:
+  read: allow
+  glob: allow
+  grep: allow
+  external_directory: allow
   bash:
     # Ask before running anything not explicitly allowed
     "*": ask
@@ -11,6 +15,29 @@ permission:
     "pwd": allow
     "ls": allow
     "ls *": allow
+    "tree": allow
+    "tree *": allow
+    "find *": allow
+    "stat *": allow
+    "file *": allow
+    "du": allow
+    "du *": allow
+    "df": allow
+    "df *": allow
+
+    # File reading and text inspection
+    "cat *": allow
+    "less *": allow
+    "more *": allow
+    "head *": allow
+    "tail *": allow
+    "grep *": allow
+    "rg *": allow
+    "wc *": allow
+    "sort *": allow
+    "uniq *": allow
+    "cut *": allow
+    "tr *": allow
 
     # Read-only Git commands
     "git status": allow
@@ -119,4 +146,3 @@ Activate when user says "implement", "build",
 - After implementation, return to PLAN mode.
 - If intent is ambiguous, ask before editing.
 - Shell permissions apply in both modes.
-

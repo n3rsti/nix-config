@@ -19,11 +19,6 @@
       EDITOR = "nvim";
     };
 
-    programs.thunderbird = {
-      enable = true;
-      profiles.default.isDefault = true;
-    };
-
     webApps = [
       {
         name = "JakDojade";

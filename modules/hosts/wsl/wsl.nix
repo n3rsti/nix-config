@@ -42,6 +42,7 @@
               self.homeModules.base
               self.homeModules.neovim
               self.homeModules.dev
+              self.homeModules.claude
             ];
 
             programs.git.settings.user.email = "krzysztof.witucki@asseco.pl";

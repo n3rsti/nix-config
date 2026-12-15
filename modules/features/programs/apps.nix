@@ -133,6 +133,14 @@
           package = pkgs.unstable.discord;
         };
 
+        thunderbird = {
+          enable = true;
+          profiles.default.isDefault = true;
+        };
+        mcp.servers.thunderbird = {
+          command = "${pkgs.unstable.thunderbird-mcp}/bin/thunderbird-mcp";
+        };
+
         # Documents
         onlyoffice.enable = true;
         foliate.enable = true; # Ebook reader

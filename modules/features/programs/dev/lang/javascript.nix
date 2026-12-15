@@ -16,7 +16,18 @@
         emmet-ls
       ];
 
-      programs.zsh.oh-my-zsh.plugins = [ "ng" ];
+      programs = {
+        zsh.oh-my-zsh.plugins = [ "ng" ];
+
+        mcp.servers.angular-cli = {
+          command = "npx";
+          args = [
+            "-y"
+            "@angular/cli"
+            "mcp"
+          ];
+        };
+      };
 
       home.sessionVariables = {
         NPM_CONFIG_PREFIX = "${config.home.homeDirectory}/.npm-global";
