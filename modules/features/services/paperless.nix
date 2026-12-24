@@ -5,6 +5,9 @@
       ...
     }:
     {
+      # Grafana uses Gotenberg's default port (3000).
+      services.gotenberg.port = 3010;
+
       services.paperless = {
         enable = true;
         mediaDir = "/srv/storage/paperless";
