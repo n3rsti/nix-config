@@ -25,7 +25,7 @@
         listen = "0.0.0.0:8083";
 
         database = {
-          url = "postgresql:///atticd?host=/run/postgresql";
+          url = "postgresql://atticd@localhost/atticd?host=/run/postgresql";
         };
 
         storage = {
