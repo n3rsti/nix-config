@@ -22,37 +22,42 @@ let
         title = "Homelab";
       }
     ];
-    inherit ((lib.foldl'
-        (
-          acc: row:
-          let
-            width = 24 / builtins.length row.panels;
-          in
+    inherit
+      (
+        (lib.foldl'
+          (
+            acc: row:
+            let
+              width = 24 / builtins.length row.panels;
+            in
+            {
+              y = acc.y + row.height;
+              panels =
+                acc.panels
+                ++ lib.imap0 (
+                  i: p:
+                  p
+                  // {
+                    id = builtins.length acc.panels + i + 1;
+                    gridPos = {
+                      x = i * width;
+                      inherit (acc) y;
+                      w = width;
+                      h = row.height;
+                    };
+                  }
+                ) row.panels;
+            }
+          )
           {
-            y = acc.y + row.height;
-            panels =
-              acc.panels
-              ++ lib.imap0 (
-                i: p:
-                p
-                // {
-                  id = builtins.length acc.panels + i + 1;
-                  gridPos = {
-                    x = i * width;
-                    inherit (acc) y;
-                    w = width;
-                    h = row.height;
-                  };
-                }
-              ) row.panels;
+            y = 0;
+            panels = [ ];
           }
+          rows
         )
-        {
-          y = 0;
-          panels = [ ];
-        }
-        rows
-      )) panels;
+      )
+      panels
+      ;
   };
   row = height: panels: { inherit height panels; };
   panel = type: title: unit: expr: legendFormat: {

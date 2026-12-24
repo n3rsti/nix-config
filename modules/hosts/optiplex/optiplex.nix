@@ -111,50 +111,50 @@
             enable = true;
             recommendedProxySettings = true;
 
-            virtualHosts."nextcloud.kwitucki.com" = {
-              enableACME = true;
-              forceSSL = true;
-
-              locations."/" = {
-                proxyPass = "http://192.168.0.8:80";
-                extraConfig = "client_max_body_size 10G;";
-              };
-            };
-
-            virtualHosts."immich.kwitucki.com" = {
-              enableACME = true;
-              forceSSL = true;
-
-              locations."/" = {
-                proxyPass = "http://192.168.0.8:2283";
-                proxyWebsockets = true;
-
-                extraConfig = ''
-                  client_max_body_size 10G;
-                  proxy_request_buffering off;
-                '';
-              };
-            };
-
-            virtualHosts."jellyfin.kwitucki.com" = {
-              enableACME = true;
-              forceSSL = true;
-
-              locations."/" = {
-                proxyPass = "http://192.168.0.8:8096";
-                proxyWebsockets = true;
-              };
-            };
-
-            virtualHosts."jellyseerr.kwitucki.com" = {
-              enableACME = true;
-              forceSSL = true;
-
-              locations."/" = {
-                proxyPass = "http://192.168.0.8:5055";
-                proxyWebsockets = true;
-              };
-            };
+            #   virtualHosts."nextcloud.kwitucki.com" = {
+            #     enableACME = true;
+            #     forceSSL = true;
+            #
+            #     locations."/" = {
+            #       proxyPass = "http://192.168.0.8:80";
+            #       extraConfig = "client_max_body_size 10G;";
+            #     };
+            #   };
+            #
+            #   virtualHosts."immich.kwitucki.com" = {
+            #     enableACME = true;
+            #     forceSSL = true;
+            #
+            #     locations."/" = {
+            #       proxyPass = "http://192.168.0.8:2283";
+            #       proxyWebsockets = true;
+            #
+            #       extraConfig = ''
+            #         client_max_body_size 10G;
+            #         proxy_request_buffering off;
+            #       '';
+            #     };
+            #   };
+            #
+            #   virtualHosts."jellyfin.kwitucki.com" = {
+            #     enableACME = true;
+            #     forceSSL = true;
+            #
+            #     locations."/" = {
+            #       proxyPass = "http://192.168.0.8:8096";
+            #       proxyWebsockets = true;
+            #     };
+            #   };
+            #
+            #   virtualHosts."jellyseerr.kwitucki.com" = {
+            #     enableACME = true;
+            #     forceSSL = true;
+            #
+            #     locations."/" = {
+            #       proxyPass = "http://192.168.0.8:5055";
+            #       proxyWebsockets = true;
+            #     };
+            #   };
           };
 
           environment.systemPackages = [ pkgs.git ];
