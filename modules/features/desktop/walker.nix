@@ -72,8 +72,10 @@
           elephant.Unit.ConditionEnvironment = condition;
         };
 
-      home.activation.elephant-restart = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        ${pkgs.systemd}/bin/systemctl --user restart elephant
+      home.activation.elephant-restart = lib.hm.dag.entryAfter [ "reloadSystemd" ] ''
+        if ${pkgs.systemd}/bin/systemctl --user is-active --quiet elephant.service 2>/dev/null; then
+          run ${pkgs.systemd}/bin/systemctl --user try-restart elephant.service
+        fi
       '';
 
       xdg.configFile = {
