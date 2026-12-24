@@ -11,7 +11,7 @@
       services.nextcloud = {
         enable = true;
         https = true;
-        package = pkgs.nextcloud33;
+        package = pkgs.nextcloud34;
         hostName = "nextcloud.tail3ce7af.ts.net";
         database.createLocally = true;
         config.dbtype = "pgsql";
