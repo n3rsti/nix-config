@@ -14,7 +14,7 @@ if: ${{ github.event.workflow_run.conclusion == 'failure' }}
 
 engine:
   id: copilot
-  model: sonnet
+  model: router
 
 permissions:
   actions: read
