@@ -13,7 +13,9 @@
             http_listen_port = 3100;
             grpc_listen_address = "127.0.0.1";
           };
+          frontend.address = "127.0.0.1";
           common = {
+            instance_addr = "127.0.0.1";
             path_prefix = "/var/lib/loki";
             replication_factor = 1;
             ring = {
