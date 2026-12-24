@@ -44,6 +44,8 @@
       };
 
     };
+
+    sops.secrets.borgbackup_passphrase_vaultwarden = { };
     systemd.services.borgbackup-job-vaultwarden-backup = {
       requires = [ "backup-vaultwarden.service" ];
       after = [ "backup-vaultwarden.service" ];
