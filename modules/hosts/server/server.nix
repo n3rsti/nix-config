@@ -21,6 +21,7 @@
       self.nixosModules.vaultwarden
       self.nixosModules.searx
       self.nixosModules.ssh-agent
+      self.nixosModules.comin
       ./_hardware-configuration.nix
 
       (
@@ -127,6 +128,17 @@
           networking = {
             networkmanager.enable = true;
             hostName = "server";
+          };
+
+          services.comin = {
+            buildConfirmer = {
+              mode = "auto";
+              autoconfirm_duration = 1200;
+            };
+            deployConfirmer = {
+              mode = "auto";
+              autoconfirm_duration = 3600;
+            };
           };
 
           sops = {
