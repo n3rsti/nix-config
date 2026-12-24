@@ -346,7 +346,7 @@ in
         )
       ])
       (row 20 [
-        (logs "Journal · filter by host, unit and text" ''{host=~"$host",unit=~"$unit"} |= ''${search:json}'')
+        (logs "Journal · filter by host, unit and text" ''{host=~"$host",unit=~"$unit"} |= "$search"'')
       ])
     ])
     // {
