@@ -17,6 +17,10 @@
       self.nixosModules.glance
       self.nixosModules.prometheus
       self.nixosModules.grafana
+      self.nixosModules.monitoring-agent
+      self.nixosModules.borg-monitoring
+      self.nixosModules.loki
+      self.nixosModules.ntfy
       self.nixosModules.pgsql-backup
       self.nixosModules.vaultwarden
       self.nixosModules.searx

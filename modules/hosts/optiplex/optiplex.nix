@@ -14,6 +14,7 @@
       self.nixosModules.pi-hole
       self.nixosModules.flaresolverr
       self.nixosModules.prowlarr
+      self.nixosModules.monitoring-agent
       self.nixosModules.server-profile
       self.nixosModules.comin
       self.nixosModules.ssh-agent
