@@ -12,6 +12,7 @@
       ))
       basedpyright
       black
+      uv
     ];
   };
 }

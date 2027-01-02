@@ -7,14 +7,6 @@
         package = pkgs.unstable.opencode;
         enableMcpIntegration = true;
 
-        settings = {
-          permission = {
-            webfetch = "allow";
-            websearch = "allow";
-            bash = "ask";
-          };
-        };
-
         extraPackages = [
           pkgs.mcp-nixos
         ];

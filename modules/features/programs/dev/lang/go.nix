@@ -3,6 +3,7 @@
     home.packages = with pkgs; [
       gopls
       delve
+      golangci-lint
     ];
 
     programs.go = {

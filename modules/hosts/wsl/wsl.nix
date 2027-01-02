@@ -49,6 +49,7 @@
 
             home.sessionPath = [
               "$HOME/sakctl"
+              "$HOME/.local/bin"
             ];
 
             home.username = "n3rsti";

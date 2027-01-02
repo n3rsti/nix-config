@@ -39,6 +39,8 @@
         openssl
         firejail
         smartmontools # smartctl etc.
+        lazygit
+        hunk
       ];
 
       programs = {
